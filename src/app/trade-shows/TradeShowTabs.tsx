@@ -7,8 +7,8 @@ import { Badge, dateRange, monthKey, PLAN_STYLE, ReachBadge, TradeShowCalendar }
 type View = "global" | "calendar";
 
 const TABS: { id: View; label: string }[] = [
-  { id: "global", label: "글로벌 전시 요약" },
   { id: "calendar", label: "월별 전체 일정" },
+  { id: "global", label: "글로벌 전시 요약" },
 ];
 
 function GlobalSummary({
@@ -91,7 +91,7 @@ function GlobalSummary({
 }
 
 export function TradeShowTabs({ shows, series }: { shows: TradeShow[]; series: ShowSeries[] }) {
-  const [view, setView] = useState<View>("global");
+  const [view, setView] = useState<View>("calendar");
 
   const openMonth = (key: string) => {
     setView("calendar");
@@ -124,11 +124,11 @@ export function TradeShowTabs({ shows, series }: { shows: TradeShow[]; series: S
         ))}
       </div>
 
-      <div role="tabpanel" hidden={view !== "global"}>
-        <GlobalSummary series={series} shows={shows} onOpenMonth={openMonth} />
-      </div>
       <div role="tabpanel" hidden={view !== "calendar"}>
         <TradeShowCalendar shows={shows} />
+      </div>
+      <div role="tabpanel" hidden={view !== "global"}>
+        <GlobalSummary series={series} shows={shows} onOpenMonth={openMonth} />
       </div>
     </div>
   );
