@@ -19,6 +19,7 @@ const tabs: (TabLink | TabGroup)[] = [
     ],
   },
   { href: "/trade-shows", label: "박람회 일정" },
+  { href: "/mexico-export", label: "멕시코 수출" },
 ];
 
 const tabClass = (active: boolean) =>
